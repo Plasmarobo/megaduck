@@ -1,0 +1,27 @@
+[Unit]
+Description=megaduck — Mega.nz downloader behind PIA VPN
+Documentation=https://github.com/your-user/megaduck
+# Wait for Podman socket (if present) and the bulk-storage mount before starting.
+After=network-online.target
+Wants=network-online.target
+# If the downloads directory lives on a separate mount, make systemd
+# auto-discover the right .mount unit and wait for it. Adjust the path
+# (with - separators) if you moved MEGADUCK_DOWNLOAD_DIR.
+RequiresMountsFor=/mnt/bulk/downloads/megaduck
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+WorkingDirectory=__PROJECT_DIR__
+EnvironmentFile=-__PROJECT_DIR__/.env
+# Pull/build only if missing; then start. Docker's own restart=unless-stopped
+# policy keeps the container alive across crashes once it's up.
+# Use podman-compose. The wireguard kernel module must be present on the host;
+# we don't load it ourselves (would need SYS_MODULE).
+ExecStartPre=/sbin/modprobe -q wireguard tun
+ExecStart=/usr/bin/podman-compose up -d --build --remove-orphans
+ExecStop=/usr/bin/podman-compose down
+TimeoutStartSec=10min
+
+[Install]
+WantedBy=multi-user.target

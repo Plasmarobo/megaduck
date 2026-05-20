@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+
+# Secrets & state — never commit
+.env
+.env.local
+*.sqlite3
+*.sqlite3-journal
+
+# Test/coverage
+.coverage
+.pytest_cache/
+.tox/
+
+# Editor
+.idea/
+.vscode/
+*.swp
+.DS_Store
+
+# Local download / state directories if created inside the repo
+/downloads/
+/.state/

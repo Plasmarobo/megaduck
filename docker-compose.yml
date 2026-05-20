@@ -1,0 +1,33 @@
+services:
+  megaduck:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    container_name: megaduck
+    restart: unless-stopped
+    cap_add:
+      - NET_ADMIN
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    # List form — podman-compose 1.0.3 mishandles the mapping form for sysctls.
+    # IPv6 left enabled: Mega's CDN hostnames frequently return AAAA-only on
+    # first lookup, and disabling v6 in the netns causes httpx to stall on
+    # those targets even when an A record exists. No kill switch needed.
+    sysctls:
+      - net.ipv4.conf.all.src_valid_mark=1
+    # All MEGADUCK_* knobs come from .env so podman-compose passes them through
+    # verbatim (avoids ${VAR:-default} interpolation quirks).
+    env_file:
+      - .env
+    environment:
+      MEGADUCK_DOWNLOAD_DIR: "/mnt/bulk/downloads/megaduck"
+      MEGADUCK_STATE_DIR: "/var/lib/megaduck"
+    volumes:
+      - /mnt/bulk/downloads/megaduck:/mnt/bulk/downloads/megaduck
+      - megaduck-state:/var/lib/megaduck
+      - /lib/modules:/lib/modules:ro
+    ports:
+      - "${MEGADUCK_HOST_PORT:-8080}:8765"
+
+volumes:
+  megaduck-state:

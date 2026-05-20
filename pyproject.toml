@@ -1,0 +1,30 @@
+[project]
+name = "megaduck"
+version = "0.1.0"
+description = "Mega.nz download manager with PIA VPN auto-rotation and adaptive concurrency"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.110",
+    "uvicorn[standard]>=0.29",
+    "httpx[http2]>=0.27",
+    "pycryptodome>=3.20",
+    "pydantic>=2.6",
+    "pydantic-settings>=2.2",
+    "aiosqlite>=0.20",
+    "jinja2>=3.1",
+    "python-multipart>=0.0.9",
+    "websockets>=12.0",
+]
+
+[project.scripts]
+megaduck = "megaduck.app:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["megaduck*"]
+
+[tool.setuptools.package-data]
+megaduck = ["web/templates/*.html", "web/static/*"]

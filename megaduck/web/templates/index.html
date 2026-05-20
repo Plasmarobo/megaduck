@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>megaduck</title>
+  <link rel="stylesheet" href="/static/app.css" />
+</head>
+<body>
+  <header>
+    <h1>megaduck</h1>
+    <div class="stats">
+      <span>Throughput: <b id="bps">—</b></span>
+      <span>Peak: <b id="peak">—</b></span>
+      <span>Slots: <b id="slots">—</b>/<b id="limit">—</b></span>
+      <span>VPN: <b id="vpn">—</b></span>
+      <button id="rotate">Rotate VPN</button>
+    </div>
+  </header>
+  <main>
+    <form id="add-form">
+      <textarea id="urls" rows="3" placeholder="Paste one or more mega.nz links (any separators: space, comma, newline, …)" required></textarea>
+      <div class="add-actions">
+        <span id="url-count" class="hint">0 links detected</span>
+        <button type="submit">Add</button>
+      </div>
+    </form>
+
+    <section class="dl-group" id="grp-downloading">
+      <h2>Downloading <span class="count" id="cnt-downloading">0</span></h2>
+      <table class="downloads"><thead>
+        <tr><th>#</th><th>Name</th><th>Size</th><th>Speed</th><th>Progress</th><th>Status</th><th></th></tr>
+      </thead><tbody></tbody></table>
+    </section>
+
+    <section class="dl-group" id="grp-verifying">
+      <h2>Verifying <span class="count" id="cnt-verifying">0</span></h2>
+      <table class="downloads"><thead>
+        <tr><th>#</th><th>Name</th><th>Size</th><th>Progress</th><th>Status</th><th></th></tr>
+      </thead><tbody></tbody></table>
+    </section>
+
+    <section class="dl-group" id="grp-finished">
+      <h2>Finished <span class="count" id="cnt-finished">0</span></h2>
+      <table class="downloads"><thead>
+        <tr><th>#</th><th>Name</th><th>Size</th><th>Progress</th><th>Status</th><th></th></tr>
+      </thead><tbody></tbody></table>
+    </section>
+  </main>
+
+  <div id="vpn-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="vpn-modal-title">
+    <div class="modal-card">
+      <h3 id="vpn-modal-title">Switching VPN region…</h3>
+      <div class="spinner" aria-hidden="true"></div>
+      <p>Establishing a fresh PIA WireGuard tunnel. Throughput will read 0&nbsp;B/s until the new exit settles — usually 10–30 seconds.</p>
+      <p class="hint">This modal will close automatically once data starts flowing again.</p>
+      <button id="vpn-modal-close" type="button">Dismiss</button>
+    </div>
+  </div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
